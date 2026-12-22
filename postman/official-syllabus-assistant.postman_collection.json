@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Official Syllabus Assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "documentId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health/"
+      }
+    },
+    {
+      "name": "Upload syllabus PDF",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/documents/upload/"
+      }
+    },
+    {
+      "name": "List documents",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/documents/"
+      }
+    },
+    {
+      "name": "Document details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/documents/{{documentId}}/"
+      }
+    },
+    {
+      "name": "Ask question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"What topics are covered in Unit 1?\",\n  \"document_id\": \"{{documentId}}\",\n  \"use_agent\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/chat/"
+      }
+    },
+    {
+      "name": "Chat history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/chat/history/"
+      }
+    },
+    {
+      "name": "Clear chat history",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/chat/history/"
+      }
+    },
+    {
+      "name": "Subjects",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/subjects/?document_id={{documentId}}"
+      }
+    }
+  ]
+}

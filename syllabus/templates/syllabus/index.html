@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ask grounded questions about your official syllabus PDFs.">
+  <title>Syllabus Assistant</title>
+  <link rel="stylesheet" href="{% static 'syllabus/app.css' %}">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Syllabus Assistant home">
+        <span class="brand-mark">S</span><span>Syllabus<br>Assistant</span>
+      </a>
+      <section class="sidebar-section">
+        <div class="section-title"><span>YOUR DOCUMENTS</span><button class="icon-button" id="refresh-documents" title="Refresh documents" aria-label="Refresh documents">↻</button></div>
+        <div class="document-list" id="document-list" aria-live="polite"></div>
+      </section>
+      <button class="upload-trigger" id="upload-trigger"><span>＋</span> Upload syllabus</button>
+      <input id="file-input" type="file" accept="application/pdf,.pdf" hidden>
+      <div class="sidebar-footer">
+        <span class="status-dot" id="health-dot"></span><span id="health-label">Checking local AI…</span>
+      </div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">GROUNDed syllabus search</p>
+          <h1 id="chat-title">Ask about your syllabus</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="text-button" id="clear-history">Clear chat</button>
+          <a class="docs-link" href="/api/docs/" target="_blank" rel="noopener">API docs ↗</a>
+        </div>
+      </header>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <section class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <h2>Study from the source</h2>
+          <p>Upload an official syllabus PDF, then ask clear questions. Answers are grounded in the document and include page citations.</p>
+          <div class="suggestions">
+            <button data-question="What topics are covered in Unit 1?">What topics are covered in Unit 1?</button>
+            <button data-question="Explain supervised and unsupervised learning.">Explain supervised and unsupervised learning.</button>
+            <button data-question="What are the course objectives?">What are the course objectives?</button>
+          </div>
+        </section>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </div>
+
+      <form class="composer" id="chat-form">
+        <label class="sr-only" for="question-input">Your question</label>
+        <textarea id="question-input" rows="1" maxlength="4000" placeholder="Ask a question about the selected syllabus…"></textarea>
+        <button class="send-button" id="send-button" type="submit" aria-label="Send question">↑</button>
+        <p class="composer-note">Answers use only your uploaded syllabus content.</p>
+      </form>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{% static 'syllabus/app.js' %}"></script>
+</body>
+</html>
