@@ -332,7 +332,7 @@ Used to efficiently search and retrieve relevant document chunks based on vector
 
 AI / Machine Learning Developer
 
-GitHub: https://github.com/YOUR_USERNAME
+GitHub: https://github.com/sripavan24
 
 ---
 
@@ -341,3 +341,5 @@ GitHub: https://github.com/YOUR_USERNAME
 **Architecture:** Retrieval-Augmented Generation (RAG)
 
 **Purpose:** Making academic syllabus information easier to access through conversational AI.
+
+
