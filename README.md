@@ -328,7 +328,7 @@ Used to efficiently search and retrieve relevant document chunks based on vector
 
 ## Author
 
-**Your Name** : v sri pavan
+**Name** : v sri pavan
 
 AI / Machine Learning Developer
 
